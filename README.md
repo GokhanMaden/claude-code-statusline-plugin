@@ -2,10 +2,7 @@
 
 A two-line status line for Claude Code, in a single bash script.
 
-```
-🧠 Fable 5.2 · high · think · 5h 23.5% ↻2h13m · 7d 1% ↻4d15h
-█░░░░░░░░░ 6% · ~/dev/claude-statusline · ⎇ main* ↑1
-```
+![Status line in Claude Code](docs/screenshot.png)
 
 - **Line 1:** model, effort level, `think` (purple, when extended thinking is on),
   5-hour and 7-day usage limits with the time left until each resets.
