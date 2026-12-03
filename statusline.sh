@@ -49,8 +49,8 @@ IFS=$'\x1f' read -r model effort think ctx p5 r5 p7 r7 dir now <<<"$fields"
 
 # ---------- colors ----------
 E=$'\033'
-RST="$E[0m"; DIM="$E[2m"; BOLD="$E[1m"
-GRN="$E[32m"; YEL="$E[33m"; RED="$E[31m"; MAG="$E[35m"; CYN="$E[36m"; BLU="$E[34m"
+RST="${E}[0m"; DIM="${E}[2m"; BOLD="${E}[1m"
+GRN="${E}[32m"; YEL="${E}[33m"; RED="${E}[31m"; MAG="${E}[35m"; CYN="${E}[36m"; BLU="${E}[34m"
 SEP=" ${DIM}·${RST} "
 
 # color for a percentage: <50 green, <80 yellow, else red
