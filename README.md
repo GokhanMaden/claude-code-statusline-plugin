@@ -1,4 +1,4 @@
-# claude-statusline
+# claude-code-statusline-plugin
 
 A two-line status line for Claude Code, in a single bash script.
 
@@ -19,20 +19,28 @@ after the first response. Invalid input still prints a minimal line.
 
 ## Requirements
 
-`bash`, `jq`. `git` is optional.
+- [Claude Code](https://claude.com/claude-code)
+- macOS (tested). Linux should work but is untested. Native Windows is not supported.
+- `jq` (`brew install jq`). `git` is optional.
 
 ## Install
 
-`~/.claude/settings.json`:
-
-```json
-{
-  "statusLine": {
-    "type": "command",
-    "command": "/Users/gokhan/dev/claude-statusline/statusline.sh"
-  }
-}
+```sh
+curl -fsSL https://raw.githubusercontent.com/GokhanMaden/claude-code-statusline-plugin/main/install.sh | bash
 ```
+
+Then restart Claude Code.
+
+The installer:
+
+- copies the script to `~/.claude/statusline/`
+- sets `statusLine` in `~/.claude/settings.json` and touches no other key
+- saves the original file as `~/.claude/settings.json.statusline-backup`
+- asks before replacing a status line you already have
+
+Prefer to read it first? [`install.sh`](install.sh) is short. Or clone the repo and run `./install.sh`.
+
+Manual install: copy `statusline.sh` anywhere and point `statusLine.command` at it in `settings.json`.
 
 ## Speed
 
@@ -58,7 +66,11 @@ The `resets_at` values in `test/*.json` are fixed timestamps, so the countdowns 
 ## Uninstall
 
 ```sh
-cp ~/.claude/settings.json.bak ~/.claude/settings.json
+~/.claude/statusline/uninstall.sh
 ```
 
-Or delete only the `statusLine` key from `settings.json`.
+This removes `~/.claude/statusline/` and restores the `statusLine` setting you had before (or removes the key if there was none).
+
+## License
+
+[MIT](LICENSE)

@@ -8,6 +8,11 @@ CACHE_TTL=${CLAUDE_STATUSLINE_GIT_TTL:-5}   # seconds
 BAR_WIDTH=${CLAUDE_STATUSLINE_BAR_WIDTH:-10}
 ICON=${CLAUDE_STATUSLINE_ICON:-🧠}
 
+if ! command -v jq >/dev/null 2>&1; then
+  printf 'statusline: jq not found (install with: brew install jq)\n'
+  exit 0
+fi
+
 input=$(cat)
 
 # One jq call extracts everything, separated by \x1f so empty fields survive.
