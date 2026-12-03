@@ -58,10 +58,10 @@ A run takes about 10 ms with a warm cache and about 20 ms without one.
 ## Test
 
 ```sh
-for f in test/*.json; do ./statusline.sh < "$f"; done
+test/run.sh
 ```
 
-The `resets_at` values in `test/*.json` are fixed timestamps, so the countdowns will show `0m` after a while. That is expected.
+Runs `statusline.sh` against `test/*.json` and a few temporary git repos, and compares the output with `test/expected/`. The clock is fixed with `CLAUDE_STATUSLINE_NOW`, so results do not drift. After an intentional output change, run `test/run.sh --update` and review the diff.
 
 ## Uninstall
 

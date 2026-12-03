@@ -1,0 +1,16 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install jq shellcheck
+      - name: shellcheck
+        run: shellcheck statusline.sh install.sh uninstall.sh test/run.sh
+      - name: tests
+        run: test/run.sh

@@ -2,6 +2,7 @@
 # Claude Code statusline: model, effort, thinking, rate limits, context bar,
 # git branch (+dirty) and working directory.
 # Reads the statusline JSON on stdin. Needs: bash, jq. git is optional.
+# CLAUDE_STATUSLINE_NOW overrides the clock (used by tests).
 # Spawns one jq per run; git only runs when the per-directory cache is stale.
 
 CACHE_TTL=${CLAUDE_STATUSLINE_GIT_TTL:-5}   # seconds
@@ -20,7 +21,7 @@ input=$(cat)
 fields=$(printf '%s' "$input" | jq -r '
   def s: if . == null then "" else tostring end;
   def pct: if . == null then "" else (. * 10 | round / 10) end;
-  (now | floor) as $now
+  (env.CLAUDE_STATUSLINE_NOW // "" | if . == "" then (now | floor) else tonumber end) as $now
   | (.context_window // {}) as $cw
   | ( $cw.used_percentage
       // ( if ($cw.current_usage | type) == "object" and ($cw.context_window_size // 0) > 0
